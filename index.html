@@ -262,6 +262,23 @@ html, body {
 }
 .accept-btn:hover { transform:translateY(-3px); box-shadow:0 14px 44px rgba(168,85,247,0.55); }
 .accept-btn:active { transform:translateY(0); }
+.fecha-btn {
+  padding: 0.8em 1.2em;
+  border: 1px solid rgba(168,85,247,0.5);
+  background: rgba(124,58,237,0.12);
+  color: var(--cream);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem; line-height: 1.5;
+  cursor: pointer; border-radius: 14px;
+  transition: all 0.3s; text-align: center;
+  flex: 1; min-width: 140px;
+}
+.fecha-btn:hover, .fecha-btn.selected {
+  background: rgba(168,85,247,0.3);
+  border-color: var(--purple2);
+  box-shadow: 0 4px 20px rgba(168,85,247,0.3);
+}
+.fecha-btn.selected { border-color: var(--pink); }
 
 /* ── RESPUESTA ── */
 #response {
@@ -371,14 +388,25 @@ html, body {
 
     <!-- Venue -->
     <div class="venue-block">
-      <p class="venue-label">✦ El plan del 7 de Mayo ✦</p>
+      <p class="venue-label">✦ El plan ✦</p>
       <p class="venue-name">Son de Cuba</p>
-      <p class="venue-details">
-        🌸 Primero: agasajo del Día de la Madre en el nido de Lua<br>
+      <p class="venue-details" style="margin-bottom:1.2rem;">
         📍 Pje. San Ramón 277, Miraflores<br>
         🎶 Salsa · Bachata · Buena vibra<br>
-        🕘 Te recojo al salir del nido
+        🕘 Te recojo a las 8:00 PM
       </p>
+      <p class="venue-label" style="margin-bottom:0.8rem;">✦ Elige tu noche ✦</p>
+      <div style="display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;">
+        <button onclick="elegir(this,'miercoles')" class="fecha-btn">
+          📅 Miércoles 7 de Mayo<br>
+          <span style="font-size:0.8em;opacity:0.8;">8 PM · hasta las 11 PM</span>
+        </button>
+        <button onclick="elegir(this,'viernes')" class="fecha-btn">
+          📅 Viernes 9 de Mayo<br>
+          <span style="font-size:0.8em;opacity:0.8;">8 PM · hasta el día siguiente ✨</span>
+        </button>
+      </div>
+      <p id="fecha-confirmada" style="display:none;margin-top:1rem;font-family:'Playfair Display',serif;font-style:italic;color:var(--pink2);font-size:1.05rem;"></p>
     </div>
 
     <p class="signature">Con todo mi amor,<br><strong>tu familia</strong> te espera esta noche 🌸</p>
@@ -440,6 +468,16 @@ function updateCounter(){
 updateCounter();
 
 /* ── NAV ── */
+function elegir(btn, opcion) {
+  document.querySelectorAll('.fecha-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  const msg = opcion === 'miercoles'
+    ? '✅ ¡Elegiste el Miércoles 7 de Mayo! Te recojo a las 8 PM 💜'
+    : '✅ ¡Elegiste el Viernes 9 de Mayo! Noche completa juntos ✨💜';
+  const el = document.getElementById('fecha-confirmada');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
 function openCard(){
   const c=document.getElementById('cover'), card=document.getElementById('card');
   c.style.opacity='0'; c.style.transform='scale(1.06)'; c.style.pointerEvents='none';
